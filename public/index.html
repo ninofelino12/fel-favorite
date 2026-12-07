@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>Favorit — Link Manager</title>
+  <style>
+    :root{color-scheme:light;--ink:#19251f;--muted:#6b7770;--line:#e3e8e3;--paper:#fff;--bg:#f6f7f4;--green:#176b4a;--green-dark:#10563a;--mint:#e6f2eb;--red:#bd4135;--amber:#d39125;--shadow:0 14px 40px #1f392014;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:auto;padding:30px 24px 70px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:56px}.brand{display:flex;align-items:center;gap:12px;font-weight:760;font-size:18px;letter-spacing:-.4px}.mark{height:38px;width:38px;border-radius:13px;background:var(--green);display:grid;place-items:center;color:white;font-size:18px}.top-actions{display:flex;gap:10px}.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:11px;padding:10px 15px;font-weight:650;transition:.15s}.btn:hover{transform:translateY(-1px);box-shadow:0 5px 16px #203a2014}.btn.primary{color:white;background:var(--green);border-color:var(--green)}.btn.primary:hover{background:var(--green-dark)}.btn.subtle{font-size:13px;padding:8px 11px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:30px}.eyebrow{text-transform:uppercase;letter-spacing:1.8px;font-size:11px;font-weight:800;color:var(--green);margin:0 0 12px}.hero h1{font-size:clamp(34px,5vw,52px);line-height:1.04;letter-spacing:-2.3px;margin:0 0 12px}.hero p{color:var(--muted);margin:0;font-size:15px}.count{white-space:nowrap;color:var(--muted);font-size:13px;padding-bottom:4px}.toolbar{display:flex;gap:11px;margin-bottom:22px}.searchwrap{position:relative;flex:1}.searchwrap span{position:absolute;left:14px;top:11px;color:var(--muted)}.search{width:100%;padding:11px 14px 11px 40px;border:1px solid var(--line);border-radius:12px;background:var(--paper);outline:none}.search:focus,.field:focus{border-color:#70aa8d;box-shadow:0 0 0 3px #176b4a17}.select{border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);padding:10px 36px 10px 13px;min-width:152px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;min-height:208px;display:flex;flex-direction:column;box-shadow:0 2px 8px #18322004;transition:.16s}.card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.favicon{height:34px;width:34px;border:1px solid var(--line);border-radius:11px;background:#fbfcfa;display:grid;place-items:center;color:var(--green);font-size:15px;font-weight:750;flex:none}.card h2{font-size:16px;line-height:1.35;letter-spacing:-.2px;margin:14px 0 6px;overflow-wrap:anywhere}.card h2 a{color:var(--ink);text-decoration:none}.card h2 a:hover{color:var(--green)}.host{color:var(--green);font-size:12px;text-decoration:none;overflow-wrap:anywhere}.desc{color:var(--muted);font-size:13px;line-height:1.5;margin:11px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.meta{display:flex;gap:7px;align-items:center;margin-top:auto;padding-top:18px}.pill{font-size:11px;color:#496556;background:#eef5f0;padding:5px 9px;border-radius:30px}.spacer{flex:1}.iconbtn{border:0;background:transparent;color:#78827c;width:30px;height:30px;border-radius:8px;font-size:16px}.iconbtn:hover{background:#f1f4f1;color:var(--ink)}.iconbtn.star{color:var(--amber)}.card-actions{display:flex;gap:3px}.empty,.notice{grid-column:1/-1;background:var(--paper);border:1px dashed #cbd6cc;border-radius:16px;text-align:center;padding:48px 20px}.empty .glyph{font-size:27px;color:var(--green);margin-bottom:12px}.empty h2{font-size:18px;margin:0 0 8px}.empty p{font-size:14px;color:var(--muted);margin:0 0 17px}.notice{color:var(--muted);padding:20px}.modal-backdrop{position:fixed;inset:0;background:#10241bcc;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}.modal-backdrop.open{display:flex}.modal{width:min(520px,100%);max-height:90vh;overflow:auto;border-radius:19px;background:var(--paper);box-shadow:0 30px 80px #10241b50;padding:25px}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.modal-head h2{margin:0;letter-spacing:-.6px}.close{border:0;background:#f1f4f1;border-radius:50%;height:32px;width:32px;font-size:18px;color:#526057}.formrow{margin:14px 0}.formrow label{display:block;font-size:12px;font-weight:730;margin:0 0 7px}.field{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;outline:none;background:white}.field.area{min-height:78px;resize:vertical}.form-foot{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:20px}.check{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.form-buttons{display:flex;gap:8px}.error{color:var(--red);font-size:13px;min-height:18px;margin-top:8px}.token-hint{font-size:12px;color:var(--muted);margin-top:7px}.loading{padding:28px;color:var(--muted);text-align:center}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,15px);opacity:0;background:#19251f;color:white;border-radius:12px;padding:11px 16px;font-size:13px;transition:.2s;pointer-events:none;z-index:8}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{margin-bottom:42px}}
+    @media(max-width:580px){.shell{padding:19px 15px 50px}.topbar{margin-bottom:36px}.brand{font-size:16px}.top-actions .btn{padding:9px 11px;font-size:13px}.hero{display:block}.hero h1{letter-spacing:-1.7px}.count{margin-top:15px}.toolbar{flex-wrap:wrap}.searchwrap{flex-basis:100%}.select{flex:1}.grid{grid-template-columns:1fr}.card{min-height:190px}.modal{padding:20px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="mark">↗</div><span>Favorit</span></div>
+      <div class="top-actions"><button class="btn" id="tokenBtn" type="button">Atur token</button><button class="btn primary" id="addBtn" type="button">＋ Tambah tautan</button></div>
+    </header>
+    <section class="hero"><div><p class="eyebrow">Ruang tautan pribadi</p><h1>Disimpan. Siap dibuka.</h1><p>Kumpulan tautan penting Anda, tertata dan mudah ditemukan.</p></div><div class="count" id="count">Memuat…</div></section>
+    <section class="toolbar" aria-label="Pencarian dan filter"><div class="searchwrap"><span>⌕</span><input id="search" class="search" type="search" placeholder="Cari judul, deskripsi, atau URL…" autocomplete="off"></div><select class="select" id="filter"><option value="">Semua tautan</option><option value="true">Favorit saja</option><option value="false">Bukan favorit</option></select><button class="btn" id="refreshBtn" type="button" title="Muat ulang">↻</button></section>
+    <section class="grid" id="grid" aria-live="polite"><div class="loading">Memuat tautan…</div></section>
+  </main>
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="modal" id="linkForm">
+      <div class="modal-head"><h2 id="modalTitle">Tambah tautan</h2><button class="close" id="closeModal" type="button" aria-label="Tutup">×</button></div>
+      <div class="formrow"><label for="url">URL *</label><input class="field" id="url" name="url" type="url" placeholder="https://contoh.com" required></div>
+      <div class="formrow"><label for="title">Judul</label><input class="field" id="title" name="title" maxlength="300" placeholder="Nama tautan"></div>
+      <div class="formrow"><label for="description">Deskripsi</label><textarea class="field area" id="description" name="description" maxlength="2000" placeholder="Apa yang ingin Anda ingat tentang tautan ini?"></textarea></div>
+      <div class="formrow"><label for="notes">Catatan pribadi</label><textarea class="field area" id="notes" name="notes" maxlength="4000" placeholder="Catatan tambahan (opsional)"></textarea></div>
+      <div class="formrow"><label for="category">ID kategori</label><input class="field" id="category" name="category_id" type="number" min="1" step="1" placeholder="Kosongkan jika tanpa kategori"><div class="token-hint">ID kategori harus sudah tersedia di tabel tools.link_categories.</div></div>
+      <div class="form-foot"><label class="check"><input id="favorite" type="checkbox" checked> Tandai favorit</label><div class="form-buttons"><button class="btn" id="cancelBtn" type="button">Batal</button><button class="btn primary" id="saveBtn" type="submit">Simpan</button></div></div>
+      <div class="error" id="formError" role="alert"></div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+<script>
+(() => {
+  const API = '/api/links';
+  const grid = document.getElementById('grid');
+  const form = document.getElementById('linkForm');
+  const backdrop = document.getElementById('modalBackdrop');
+  const search = document.getElementById('search');
+  let links = [];
+  let editingId = null;
+  let timer;
+  const token = () => sessionStorage.getItem('favorite_api_token') || '';
+  const safe = (s='') => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const hostOf = value => { try { return new URL(value).hostname.replace(/^www\./,''); } catch { return value; } };
+  const notify = message => { const t=document.getElementById('toast'); t.textContent=message; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2300); };
+  async function request(url, options={}) {
+    const headers = Object.assign({'Authorization':'Bearer '+token()}, options.headers || {});
+    if (options.body) headers['Content-Type']='application/json';
+    const response = await fetch(url, Object.assign({},options,{headers}));
+    if (response.status === 204) return null;
+    const data = await response.json().catch(()=>({message:'Respons server tidak valid'}));
+    if (!response.ok) throw new Error(data.message || data.error || 'Permintaan gagal');
+    return data;
+  }
+  function render() {
+    document.getElementById('count').textContent = `${links.length} tautan ditampilkan`;
+    if (!links.length) {
+      grid.innerHTML = `<div class="empty"><div class="glyph">↗</div><h2>${search.value ? 'Tidak ditemukan' : 'Belum ada tautan'}</h2><p>${search.value ? 'Coba kata kunci lain.' : 'Tambahkan tautan pertama yang ingin Anda simpan.'}</p>${search.value ? '' : '<button class="btn primary" data-action="add">＋ Tambah tautan</button>'}</div>`;
+      return;
+    }
+    grid.innerHTML = links.map(link => {
+      const title = link.title || hostOf(link.url);
+      const letter = (hostOf(link.url)[0] || '↗').toUpperCase();
+      const category = link.category_id ? `<span class="pill">Kategori ${safe(link.category_id)}</span>` : '';
+      return `<article class="card"><div class="card-top"><div class="favicon">${safe(letter)}</div><div class="card-actions"><button class="iconbtn star" data-action="favorite" data-id="${link.id}" title="${link.is_favorite?'Hapus dari favorit':'Tandai favorit'}" aria-label="Ubah favorit">${link.is_favorite?'★':'☆'}</button><button class="iconbtn" data-action="edit" data-id="${link.id}" title="Edit" aria-label="Edit tautan">✎</button><button class="iconbtn" data-action="delete" data-id="${link.id}" title="Hapus" aria-label="Hapus tautan">⌫</button></div></div><h2><a href="${safe(link.url)}" target="_blank" rel="noopener noreferrer">${safe(title)}</a></h2><a class="host" href="${safe(link.url)}" target="_blank" rel="noopener noreferrer">${safe(hostOf(link.url))} ↗</a>${link.description?`<p class="desc">${safe(link.description)}</p>`:''}<div class="meta">${category}<span class="spacer"></span><span class="pill">${link.is_favorite?'Favorit':'Tersimpan'}</span></div></article>`;
+    }).join('');
+  }
+  async function load() {
+    if (!token()) { grid.innerHTML='<div class="notice">Masukkan API token untuk menghubungkan dashboard dengan database Anda.</div>'; document.getElementById('count').textContent='Koneksi diperlukan'; return; }
+    grid.innerHTML='<div class="loading">Memuat tautan…</div>';
+    const params = new URLSearchParams({limit:'100'});
+    if (search.value.trim()) params.set('q',search.value.trim());
+    const filter = document.getElementById('filter').value;
+    if (filter) params.set('is_favorite',filter);
+    try { const response=await request(`${API}?${params}`); links=response.data||[]; render(); }
+    catch (error) { links=[]; grid.innerHTML=`<div class="notice">${safe(error.message)}${error.message.toLowerCase().includes('token')?' — periksa token API.':''}</div>`; document.getElementById('count').textContent='Gagal memuat'; }
+  }
+  function openForm(link=null) {
+    editingId = link ? link.id : null;
+    document.getElementById('modalTitle').textContent=link?'Edit tautan':'Tambah tautan';
+    document.getElementById('url').value=link?.url||'';
+    document.getElementById('title').value=link?.title||'';
+    document.getElementById('description').value=link?.description||'';
+    document.getElementById('notes').value=link?.notes||'';
+    document.getElementById('category').value=link?.category_id||'';
+    document.getElementById('favorite').checked=link ? !!link.is_favorite : true;
+    document.getElementById('formError').textContent='';
+    backdrop.classList.add('open'); document.getElementById('url').focus();
+  }
+  function closeForm(){backdrop.classList.remove('open');form.reset();editingId=null;}
+  async function save(event) {
+    event.preventDefault();
+    const payload={url:document.getElementById('url').value.trim(),title:document.getElementById('title').value.trim()||null,description:document.getElementById('description').value.trim()||null,notes:document.getElementById('notes').value.trim()||null,category_id:document.getElementById('category').value?Number(document.getElementById('category').value):null,is_favorite:document.getElementById('favorite').checked};
+    const button=document.getElementById('saveBtn'); button.disabled=true; button.textContent='Menyimpan…';
+    try { if(editingId) await request(`${API}?id=${editingId}`,{method:'PUT',body:JSON.stringify(payload)}); else await request(API,{method:'POST',body:JSON.stringify(payload)}); closeForm(); notify(editingId?'Tautan diperbarui':'Tautan disimpan'); await load(); }
+    catch(error){document.getElementById('formError').textContent=error.message;}
+    finally{button.disabled=false;button.textContent='Simpan';}
+  }
+  grid.addEventListener('click',async event=>{
+    const button=event.target.closest('[data-action]'); if(!button)return;
+    const action=button.dataset.action;
+    if(action==='add'){openForm();return;}
+    const item=links.find(link=>String(link.id)===button.dataset.id); if(!item)return;
+    try {
+      if(action==='edit')openForm(item);
+      else if(action==='delete' && confirm(`Hapus tautan “${item.title||hostOf(item.url)}”?`)){await request(`${API}?id=${item.id}`,{method:'DELETE'});notify('Tautan dihapus');await load();}
+      else if(action==='favorite'){await request(`${API}?id=${item.id}`,{method:'PATCH',body:JSON.stringify({is_favorite:!item.is_favorite})});notify(item.is_favorite?'Dihapus dari favorit':'Ditandai favorit');await load();}
+    } catch(error){notify(error.message);}
+  });
+  document.getElementById('tokenBtn').addEventListener('click',()=>{const value=prompt('Masukkan API_TOKEN dari environment aplikasi Vercel. Token hanya disimpan di sesi tab ini:',token());if(value!==null){if(value.trim())sessionStorage.setItem('favorite_api_token',value.trim());else sessionStorage.removeItem('favorite_api_token');load();}});
+  document.getElementById('addBtn').addEventListener('click',()=>openForm());
+  document.getElementById('refreshBtn').addEventListener('click',load);
+  document.getElementById('filter').addEventListener('change',load);
+  search.addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(load,280);});
+  document.getElementById('closeModal').addEventListener('click',closeForm);
+  document.getElementById('cancelBtn').addEventListener('click',closeForm);
+  backdrop.addEventListener('click',event=>{if(event.target===backdrop)closeForm();});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape')closeForm();});
+  form.addEventListener('submit',save);
+  load();
+})();
+</script>
+</body>
+</html>
